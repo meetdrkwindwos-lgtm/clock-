@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#030506">
+    <title>Smart TV Home</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="tv-shell" aria-label="Smart TV launcher">
+      <section class="launcher-screen" aria-label="Home screen">
+      <section class="black-stage" aria-hidden="true"></section>
+
+      <nav class="utility-panel" aria-label="TV profile, notifications, settings, and power">
+        <div class="utility-list" data-nav-group="utilities">
+          <button class="utility-item focusable" data-focusable type="button" aria-label="Profile" id="profile-button">
+            <span class="utility-icon profile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"></circle><path d="M5.5 19.5c.6-3.1 3-4.8 6.5-4.8s5.9 1.7 6.5 4.8"></path></svg>
+            </span>
+            <span class="utility-label">Profile</span>
+          </button>
+          <button class="utility-item focusable" data-focusable type="button" aria-label="Notifications" id="notifications-button">
+            <span class="utility-icon notification-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 6.5-2 7-2 8.3h16C20 16 18 15.5 18 9Z"></path><path d="M10 20.5h4"></path></svg>
+            </span>
+            <span class="utility-label">Notifications</span>
+          </button>
+          <button class="utility-item focusable" data-focusable type="button" aria-label="Settings">
+            <span class="utility-icon settings-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="m19.4 15 .1.1 1.2 1-.9 1.6-1.5-.5a8 8 0 0 1-1.7 1l-.2 1.6h-1.8l-.4-1.5a8 8 0 0 1-2-.1l-.9 1.3-1.7-.7.3-1.6a8 8 0 0 1-1.4-1.4l-1.6.3-.7-1.7 1.3-.9a8 8 0 0 1-.1-2L6.5 11l.1-1.8 1.6-.2a8 8 0 0 1 1-1.7l-.5-1.5 1.6-.9 1 1.2a8 8 0 0 1 2-.3l.7-1.4 1.8.2.2 1.6a8 8 0 0 1 1.7 1l1.5-.5.9 1.6-1.2 1a8 8 0 0 1 .3 2l1.4.7-.2 1.8-1.6.2a8 8 0 0 1-1 1.7Z"></path></svg>
+            </span>
+            <span class="utility-label">Settings</span>
+          </button>
+          <button class="utility-item focusable" data-focusable type="button" aria-label="Power Off" id="power-button">
+            <span class="utility-icon power-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.8v9.1"></path><path d="M7.1 5.4a8 8 0 1 0 9.8 0"></path></svg>
+            </span>
+            <span class="utility-label">Power Off</span>
+          </button>
+        </div>
+      </nav>
+
+      <section class="launcher-panel" aria-label="Home and installed apps">
+        <div class="launcher-main">
+          <div class="launcher-actions" data-nav-group="launcher">
+            <button class="menu-button focusable" data-focusable type="button" aria-label="Menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"></path></svg>
+            </button>
+            <button class="home-button focusable" data-focusable type="button" aria-label="Home">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"></path></svg>
+            </button>
+            <div id="app-dock" class="app-dock" aria-label="Installed TV apps"></div>
+          </div>
+          <div class="launcher-footer" data-nav-group="sources">
+            <button class="more-sources focusable" data-focusable type="button" aria-label="More Sources">
+              <span>More Sources</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <button class="drawer-backdrop" id="drawer-backdrop" type="button" aria-label="Close settings menu" tabindex="-1" hidden></button>
+      <button class="notification-backdrop" id="notification-backdrop" type="button" aria-label="Close notifications" tabindex="-1" hidden></button>
+      <aside class="notification-panel" id="notification-panel" data-nav-group="notifications" role="dialog" aria-modal="true" aria-labelledby="notification-title" aria-hidden="true" inert>
+        <header class="notification-header">
+          <div>
+            <p class="notification-eyebrow">TV STATUS</p>
+            <h1 id="notification-title">Notifications</h1>
+            <time class="notification-datetime">
+              <span id="notification-time"></span>
+              <span class="notification-date-divider" aria-hidden="true">·</span>
+              <span id="notification-date"></span>
+            </time>
+          </div>
+          <button class="notification-close focusable" data-focusable type="button" id="notification-close" aria-label="Close notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
+        </header>
+        <div class="notification-content">
+          <h2 class="notification-section-title">Device status</h2>
+          <section class="notification-card storage-notification" aria-labelledby="storage-notification-title">
+            <div class="notification-card-heading">
+              <span class="notification-status-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 9h8M8 13h5M8 16h.01"></path></svg>
+              </span>
+              <div>
+                <h3 id="storage-notification-title">MMC storage</h3>
+                <p id="storage-notification-summary">Checking internal storage…</p>
+              </div>
+              <strong class="storage-percent" id="storage-available-percent">—</strong>
+            </div>
+            <div class="storage-meter" id="storage-meter" role="meter" aria-label="Available MMC storage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="storage-meter-fill" id="storage-meter-fill"></span>
+            </div>
+            <div class="storage-meter-labels">
+              <span id="storage-available-label">Available: Not reported</span>
+              <span id="storage-total-label">Total: Not reported</span>
+            </div>
+          </section>
+          <section class="notification-card network-notification" aria-labelledby="network-notification-title">
+            <span class="notification-status-icon network-status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3.5 8.7a13.2 13.2 0 0 1 17 0M6.8 12a8 8 0 0 1 10.4 0M10 15.2a3.1 3.1 0 0 1 4 0"></path><circle cx="12" cy="18.5" r=".8" fill="currentColor" stroke="none"></circle></svg>
+            </span>
+            <div>
+              <h3 id="network-notification-title">Network</h3>
+              <p id="notification-network-status">IP address not available</p>
+            </div>
+          </section>
+
+          <section class="notification-extra-section" aria-labelledby="sound-mode-title">
+            <div class="notification-section-heading">
+              <h2 class="notification-section-title" id="sound-mode-title">Sound mode</h2>
+              <span class="notification-section-caption">Launcher preference</span>
+            </div>
+            <div class="sound-mode-options" role="group" aria-label="Sound mode" data-nav-group="notification-sound-modes">
+              <button class="sound-mode-option focusable" data-focusable type="button" data-sound-mode="standard" aria-pressed="true">Standard</button>
+              <button class="sound-mode-option focusable" data-focusable type="button" data-sound-mode="amplify" aria-pressed="false">Amplify</button>
+              <button class="sound-mode-option focusable" data-focusable type="button" data-sound-mode="night" aria-pressed="false">Night</button>
+            </div>
+          </section>
+
+          <section class="task-manager" aria-labelledby="task-manager-title">
+            <h2 class="notification-section-title" id="task-manager-title">Task manager</h2>
+            <div class="task-tabs" role="tablist" aria-label="Task manager sections" data-nav-group="task-tabs">
+              <button class="task-tab focusable" data-focusable type="button" role="tab" id="task-tab-preferences" data-task-tab="preferences" aria-selected="true" aria-controls="task-panel-preferences">Preferences</button>
+              <button class="task-tab focusable" data-focusable type="button" role="tab" id="task-tab-device" data-task-tab="device" aria-selected="false" aria-controls="task-panel-device">This Device</button>
+              <button class="task-tab focusable" data-focusable type="button" role="tab" id="task-tab-downloads" data-task-tab="downloads" aria-selected="false" aria-controls="task-panel-downloads">Downloads</button>
+            </div>
+            <section class="task-tab-panel focusable" id="task-panel-preferences" role="tabpanel" aria-labelledby="task-tab-preferences" tabindex="-1" data-focusable data-nav-group="task-content">
+              <dl class="task-detail-list">
+                <div><dt>Sound mode</dt><dd id="task-sound-mode">Standard</dd></div>
+                <div><dt>Notifications</dt><dd>Enabled</dd></div>
+              </dl>
+            </section>
+            <section class="task-tab-panel focusable" id="task-panel-device" role="tabpanel" aria-labelledby="task-tab-device" tabindex="-1" data-focusable data-nav-group="task-content" hidden>
+              <dl class="task-detail-list">
+                <div><dt>Device</dt><dd id="task-device-name">Samsung TV</dd></div>
+                <div><dt>Model</dt><dd id="task-device-model">Samsung TV 8A OLED</dd></div>
+                <div><dt>IP address</dt><dd id="task-device-ip">Not available</dd></div>
+              </dl>
+            </section>
+            <section class="task-tab-panel task-downloads-panel focusable" id="task-panel-downloads" role="tabpanel" aria-labelledby="task-tab-downloads" tabindex="-1" data-focusable data-nav-group="task-content" hidden>
+              <p>Download activity isn't connected to this launcher yet.</p>
+            </section>
+          </section>
+          <p class="notification-footnote">Status is refreshed whenever this panel opens.</p>
+        </div>
+      </aside>
+      <button class="settings-page-backdrop" id="settings-page-backdrop" type="button" aria-label="Close Settings" tabindex="-1" hidden></button>
+      <aside class="dedicated-settings" id="dedicated-settings" data-nav-group="settings-page" role="dialog" aria-modal="true" aria-labelledby="settings-page-title" aria-hidden="true" inert>
+        <header class="dedicated-settings-header">
+          <div>
+            <p class="notification-eyebrow">DEVICE CONTROL</p>
+            <h1 id="settings-page-title">Settings</h1>
+          </div>
+          <button class="notification-close focusable" data-focusable id="settings-page-close" type="button" aria-label="Close Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
+        </header>
+        <div class="dedicated-settings-content">
+          <nav class="settings-page-list" id="settings-page-list" aria-label="Settings options" data-nav-group="settings-menu">
+            <button class="settings-page-item focusable" data-focusable type="button" data-setting="about"><span>About Device</span><span aria-hidden="true">›</span></button>
+            <button class="settings-page-item focusable" data-focusable type="button" data-setting="wifi"><span>Wi-Fi</span><span aria-hidden="true">›</span></button>
+            <button class="settings-page-item focusable" data-focusable type="button" data-setting="bluetooth"><span>Bluetooth</span><span aria-hidden="true">›</span></button>
+            <button class="settings-page-item focusable" data-focusable type="button" data-setting="hotspot"><span>Personal Hotspot</span><span aria-hidden="true">›</span></button>
+            <button class="settings-page-item focusable" data-focusable type="button" data-setting="device-data"><span>Device Data</span><span aria-hidden="true">›</span></button>
+            <button class="settings-page-item focusable" data-focusable type="button" data-setting="device-manager"><span>Device Manager</span><span aria-hidden="true">›</span></button>
+            <button class="settings-page-item focusable" data-focusable type="button" data-setting="accessibility"><span>Accessibility</span><span aria-hidden="true">›</span></button>
+            <button class="settings-page-item focusable" data-focusable type="button" data-setting="brightness"><span>Brightness</span><span aria-hidden="true">›</span></button>
+            <button class="settings-page-item focusable" data-focusable type="button" data-setting="home-screen"><span>Home Screen</span><span aria-hidden="true">›</span></button>
+          </nav>
+          <section class="settings-page-detail" id="settings-page-detail" data-nav-group="settings-detail" aria-labelledby="settings-detail-title" hidden>
+            <button class="appearance-back focusable" data-focusable id="settings-detail-back" type="button" aria-label="Back to Settings">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11"></path></svg>
+              <span>Settings</span>
+            </button>
+            <h2 id="settings-detail-title"></h2>
+            <p id="settings-detail-description" class="settings-detail-description"></p>
+            <div id="settings-detail-content">
+              <div id="settings-extra-content"></div>
+              <section class="device-info settings-device-info" id="device-info" aria-labelledby="device-info-title" hidden>
+                <p class="setting-label" id="device-info-title">About Device</p>
+                <p class="setting-description">Device information reported by Android.</p>
+                <dl class="device-info-list">
+                  <div><dt>Manufacturer</dt><dd id="info-manufacturer">Not available</dd></div>
+                  <div><dt>Model</dt><dd id="info-model">Not available</dd></div>
+                  <div><dt>Software</dt><dd id="info-software">Not available</dd></div>
+                  <div><dt>Device name</dt><dd id="info-device-name">Not available</dd></div>
+                  <div><dt>IP address</dt><dd id="info-ip-address">Not available</dd></div>
+                  <div><dt>MAC address</dt><dd id="info-mac-address">Unavailable or restricted</dd></div>
+                  <div><dt>Memory</dt><dd id="info-memory">Not available</dd></div>
+                  <div><dt>Internal storage</dt><dd id="info-storage">Not available</dd></div>
+                </dl>
+              </section>
+            </div>
+          </section>
+        </div>
+      </aside>
+      <aside class="settings-drawer" id="settings-drawer" data-nav-group="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
+        <div class="drawer-header">
+          <div>
+            <p class="drawer-eyebrow">DEVICE PREFERENCES</p>
+            <h1 id="drawer-title">Device settings</h1>
+          </div>
+          <button class="drawer-close focusable" data-focusable type="button" aria-label="Close settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
+        </div>
+
+        <form class="settings-form" id="settings-form">
+          <button class="setting-action appearance-option focusable" data-focusable id="wallpaper-themes-button" type="button">
+            <span class="setting-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"></path><circle cx="9" cy="10" r="2"></circle><path d="m5 17 5-5 3 3 2-2 4 4"></path></svg>
+            </span>
+            <span><strong>Wallpaper &amp; Themes</strong><small>Personalize your screen and colors</small></span>
+            <span class="setting-action-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <label class="setting-field">
+            <span class="setting-label">Boot theme</span>
+            <span class="setting-description">Theme used when the launcher starts.</span>
+            <select class="setting-control focusable" data-focusable id="boot-theme" name="bootTheme">
+              <option value="midnight">Midnight</option>
+              <option value="ocean">Ocean blue</option>
+              <option value="warm">Warm charcoal</option>
+            </select>
+          </label>
+
+          <label class="setting-field">
+            <span class="setting-label">IP address</span>
+            <span class="setting-description">Optional address for your device or service.</span>
+            <input class="setting-control focusable" data-focusable id="device-ip" name="ipAddress" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 192.168.1.25">
+          </label>
+
+          <label class="setting-field">
+            <span class="setting-label">Device name</span>
+            <span class="setting-description">Name shown for this launcher.</span>
+            <input class="setting-control focusable" data-focusable id="device-name" name="deviceName" type="text" value="Samsung TV" readonly>
+          </label>
+
+          <div class="drawer-actions">
+            <button class="save-settings focusable" data-focusable type="submit">Save settings</button>
+          </div>
+        </form>
+
+        <section class="appearance-view" id="appearance-view" aria-labelledby="drawer-title" hidden>
+          <div class="appearance-toolbar">
+            <button class="appearance-back focusable" data-focusable id="appearance-back" type="button" aria-label="Back to device settings">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11"></path></svg>
+              <span>Device settings</span>
+            </button>
+            <span class="gallery-total">120 color schemes</span>
+          </div>
+
+          <div class="gallery-tabs" role="tablist" aria-label="Appearance galleries" data-nav-group="gallery-tabs">
+            <button class="gallery-tab focusable" data-focusable type="button" role="tab" id="wallpaper-tab" data-gallery="wallpaper" aria-selected="true" aria-controls="wallpaper-gallery">Wallpaper</button>
+            <button class="gallery-tab focusable" data-focusable type="button" role="tab" id="themes-tab" data-gallery="themes" aria-selected="false" aria-controls="themes-gallery">Themes</button>
+          </div>
+
+          <section class="gallery-panel" id="wallpaper-gallery" role="tabpanel" aria-labelledby="wallpaper-tab">
+            <div class="gallery-heading">
+              <h2>Wallpapers</h2>
+              <p>Choose a scene for the top of your home screen.</p>
+            </div>
+            <div class="wallpaper-categories" role="tablist" aria-label="Wallpaper categories" data-nav-group="wallpaper-categories">
+              <button class="wallpaper-category focusable" data-focusable type="button" role="tab" aria-selected="true" data-wallpaper-category="nature">Nature</button>
+              <button class="wallpaper-category focusable" data-focusable type="button" role="tab" aria-selected="false" data-wallpaper-category="cities">Cities</button>
+              <button class="wallpaper-category focusable" data-focusable type="button" role="tab" aria-selected="false" data-wallpaper-category="food">Food</button>
+            </div>
+            <div class="wallpaper-grid" id="wallpaper-grid" data-nav-group="wallpaper-cards"></div>
+          </section>
+
+          <section class="gallery-panel" id="themes-gallery" role="tabpanel" aria-labelledby="themes-tab" hidden>
+            <div class="gallery-heading">
+              <h2>Color schemes</h2>
+              <p>120 palettes to personalize your launcher.</p>
+            </div>
+            <div class="theme-grid" id="theme-grid" data-nav-group="theme-cards"></div>
+          </section>
+        </section>
+      </aside>
+      </section>
+
+      <section class="browse-screen" id="browse-screen" aria-labelledby="browse-title">
+        <header class="browse-header">
+          <p class="browse-eyebrow">YOUR ENTERTAINMENT</p>
+          <h1 id="browse-title">Browse your sources</h1>
+          <p class="browse-description">Choose a category to explore your app folders.</p>
+        </header>
+
+        <div class="category-tabs" role="tablist" aria-label="Content categories" data-nav-group="categories">
+          <button class="category-tab focusable" data-focusable type="button" role="tab" id="tab-movies" aria-selected="true" aria-controls="folder-grid" data-category="movies">Movies</button>
+          <button class="category-tab focusable" data-focusable type="button" role="tab" id="tab-kids" aria-selected="false" aria-controls="folder-grid" data-category="kids">Kids</button>
+          <button class="category-tab focusable" data-focusable type="button" role="tab" id="tab-entertainment" aria-selected="false" aria-controls="folder-grid" data-category="entertainment">Entertainment</button>
+          <button class="category-tab focusable" data-focusable type="button" role="tab" id="tab-drama" aria-selected="false" aria-controls="folder-grid" data-category="drama">Drama</button>
+        </div>
+
+        <div class="browse-section-heading">
+          <div>
+            <p class="browse-eyebrow">APP FOLDERS</p>
+            <h2 id="folder-heading">Movies</h2>
+          </div>
+          <span id="folder-count" class="folder-count">0 apps</span>
+        </div>
+        <div class="folder-grid" id="folder-grid" role="tabpanel" aria-labelledby="tab-movies" data-nav-group="folders"></div>
+        <section class="folder-contents" id="folder-contents" aria-labelledby="folder-contents-title" hidden>
+          <div class="browse-section-heading folder-contents-heading">
+            <div>
+              <p class="browse-eyebrow">SELECTED FOLDER</p>
+              <h2 id="folder-contents-title">Movies apps</h2>
+            </div>
+          </div>
+          <div class="folder-app-grid" id="folder-app-grid" data-nav-group="folder-apps"></div>
+        </section>
+      </section>
+    </main>
+    <div id="power-overlay" class="power-overlay" role="status" aria-live="polite" aria-label="Screen is off. Press any key except Enter, or click to turn it on." aria-hidden="true"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

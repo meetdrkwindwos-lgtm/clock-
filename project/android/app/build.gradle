@@ -1,0 +1,45 @@
+plugins {
+    id "com.android.application"
+}
+
+def launcherWebSource = rootProject.projectDir.parentFile
+def generatedLauncherAssets = layout.buildDirectory.dir("generated/launcherAssets")
+
+android {
+    namespace "com.example.webtvlauncher"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.example.webtvlauncher"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            assets.srcDir(generatedLauncherAssets)
+        }
+    }
+}
+
+tasks.register("syncLauncherAssets", Copy) {
+    from(launcherWebSource) {
+        include("index.html", "styles.css", "app.js")
+    }
+    into(generatedLauncherAssets)
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("syncLauncherAssets")
+}
+
+dependencies {
+    implementation "androidx.webkit:webkit:1.12.1"
+}
