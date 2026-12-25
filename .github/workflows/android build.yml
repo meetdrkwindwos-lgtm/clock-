@@ -21,12 +21,10 @@ jobs:
         run: |
           npm install --package-lock-only
           npm install
-        working-directory: project
 
       - name: Build Web Assets
         run: npm run build
-        working-directory: project
-
+      
       - name: Setup Java
         uses: actions/setup-java@v3
         with:
