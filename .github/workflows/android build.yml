@@ -20,11 +20,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        working-directory: project
 
       - name: Build Web Assets
         run: npm run build
-        working-directory: project
 
       - name: Setup Java
         uses: actions/setup-java@v3
@@ -37,7 +35,6 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          working-directory: project
           cd android
           ./gradlew assembleDebug
 
