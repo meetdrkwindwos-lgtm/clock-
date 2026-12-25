@@ -19,7 +19,9 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install --package-lock-only
+          npm install
         working-directory: project
 
       - name: Build Web Assets
